@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Ironman Triathlon — Synthesized Research Guide</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #121826;
+      --muted: #5b6475;
+      --border: rgba(18, 24, 38, 0.12);
+      --accent: #335cff;
+      --accent-2: #0f766e;
+      --danger: #b42318;
+      --shadow: 0 10px 30px rgba(18, 24, 38, 0.08);
+      --radius: 18px;
+      --maxw: 1120px;
+      --line: 1.65;
+      --sidebar-width: 260px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: var(--line);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: var(--accent); text-decoration: none; word-break: break-word; overflow-wrap: break-word; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .toc-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-2);
+    }
+
+    .toc-link.active {
+      background: var(--accent);
+      color: #1a1a1a;
+    }
+
+    /* Color-coded TOC items — 10 color slots */
+    .toc-item:nth-child(1) .toc-link { border-left: 4px solid #2d6a4f; background: rgba(184, 224, 208, 0.3); }
+    .toc-item:nth-child(2) .toc-link { border-left: 4px solid #1d3557; background: rgba(197, 213, 216, 0.3); }
+    .toc-item:nth-child(3) .toc-link { border-left: 4px solid #457b9d; background: rgba(200, 223, 240, 0.3); }
+    .toc-item:nth-child(4) .toc-link { border-left: 4px solid #4a4e69; background: rgba(192, 201, 208, 0.3); }
+    .toc-item:nth-child(5) .toc-link { border-left: 4px solid #9d4edd; background: rgba(237, 213, 206, 0.3); }
+    .toc-item:nth-child(6) .toc-link { border-left: 4px solid #6c757d; background: rgba(197, 200, 202, 0.3); }
+    .toc-item:nth-child(7) .toc-link { border-left: 4px solid #40916c; background: rgba(192, 230, 208, 0.3); }
+    .toc-item:nth-child(8) .toc-link { border-left: 4px solid #7b2cbf; background: rgba(224, 208, 232, 0.3); }
+    .toc-item:nth-child(9) .toc-link { border-left: 4px solid #d4a373; background: rgba(240, 224, 192, 0.3); }
+    .toc-item:nth-child(10) .toc-link { border-left: 4px solid #5c677d; background: rgba(200, 213, 229, 0.3); }
+
+    .toc-item:nth-child(1) .toc-link.active { background: #b8e0d0; }
+    .toc-item:nth-child(2) .toc-link.active { background: #c5d5d8; }
+    .toc-item:nth-child(3) .toc-link.active { background: #c8dff0; }
+    .toc-item:nth-child(4) .toc-link.active { background: #c0c9d0; }
+    .toc-item:nth-child(5) .toc-link.active { background: #edd5ce; }
+    .toc-item:nth-child(6) .toc-link.active { background: #c5c8ca; }
+    .toc-item:nth-child(7) .toc-link.active { background: #c0e6d0; }
+    .toc-item:nth-child(8) .toc-link.active { background: #e0d0e8; }
+    .toc-item:nth-child(9) .toc-link.active { background: #f0e0c0; }
+    .toc-item:nth-child(10) .toc-link.active { background: #c8d5e5; }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 16px;
+      margin: 4px 0 0;
+    }
+
+    .toc-sublist.collapsed { display: none; }
+
+    .toc-subitem {
+      margin-bottom: 4px;
+    }
+
+    .toc-sublink {
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      color: var(--muted);
+    }
+
+    .toc-sublink:hover {
+      background: var(--surface-2);
+    }
+
+    .toc-sublink.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      max-width: calc(100% - var(--sidebar-width));
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    .hero { padding: 34px 0 18px; }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+
+    .lede {
+      max-width: 70ch;
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    @media (max-width: 900px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+      .main-content { max-width: 100%; padding: 16px; }
+      .toc-title { display: none; }
+      .toc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+      .toc-item { flex: 1 1 auto; }
+      .toc-link { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .toc-sublist.collapsed { display: none; }
+      .grid.cols-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat strong { font-size: 1.8rem; letter-spacing: -0.03em; }
+    .stat span { color: var(--muted); }
+
+    /* Content sections — 10 color slots, rotate for >10 */
+    .section {
+      margin: 30px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--border);
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section h3 {
+      margin: 20px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    /* Section color slots — matches TOC colors */
+    #section-1  { background: #d9eae0; border-left-color: #2d6a4f; }
+    #section-2  { background: #dde6e7; border-left-color: #1d3557; }
+    #section-3  { background: #e4eff7; border-left-color: #457b9d; }
+    #section-4  { background: #d7dfe4; border-left-color: #4a4e69; }
+    #section-5  { background: #f6e9e5; border-left-color: #9d4edd; }
+    #section-6  { background: #dde0e2; border-left-color: #6c757d; }
+    #section-7  { background: #e1f4e8; border-left-color: #40916c; }
+    #section-8  { background: #f0e6f5; border-left-color: #7b2cbf; }
+    #section-9  { background: #fff2d9; border-left-color: #d4a373; }
+    #section-10 { background: #e8f0f7; border-left-color: #5c677d; }
+
+    /* Sub-section cards — lighter shade of parent section */
+    .sub-section {
+      background: rgba(255,255,255,0.5);
+      border-left: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    #section-1  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #2d6a4f; }
+    #section-2  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #1d3557; }
+    #section-3  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #457b9d; }
+    #section-4  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #4a4e69; }
+    #section-5  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #9d4edd; }
+    #section-6  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #6c757d; }
+    #section-7  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #40916c; }
+    #section-8  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #7b2cbf; }
+    #section-9  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #d4a373; }
+    #section-10 .sub-section { background: rgba(255,255,255,0.55); border-left-color: #5c677d; }
+
+    /* Source cards — used for cited references with URLs */
+    .source-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .source-card blockquote {
+      margin: 0;
+      padding: 0;
+    }
+
+    .source-card p {
+      margin: 8px 0;
+    }
+
+    .source-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .source-url {
+      word-break: break-all;
+      overflow-wrap: break-word;
+    }
+
+    .source-url a {
+      display: block;
+      word-break: break-all;
+    }
+
+    .source-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .source-quote {
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    /* Source-specific border colors */
+    .source-card[data-source="rand"]             { border-left-color: #335cff; }
+    .source-card[data-source="brookings"]        { border-left-color: #0f766e; }
+    .source-card[data-source="csis"]             { border-left-color: #8a2be2; }
+    .source-card[data-source="cfr"]              { border-left-color: #ff7f00; }
+    .source-card[data-source="foreign-affairs"]  { border-left-color: #ff0000; }
+    .source-card[data-source="nyt"]              { border-left-color: #ffd700; }
+    .source-card[data-source="washington-post"]  { border-left-color: #008080; }
+    .source-card[data-source="ifri"]             { border-left-color: #ff69b4; }
+
+    .section ul, .section ol { margin: 0; padding-left: 18px; }
+    .section li { margin: 10px 0; }
+
+    .section table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    .section th, .section td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section th {
+      font-weight: 600;
+      background: var(--surface-2);
+    }
+
+    .muted { color: var(--muted); }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent-2);
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--surface));
+      border-radius: 14px;
+    }
+
+    .danger {
+      border-left-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+    }
+
+    .footer {
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Back-to-top floating button — mobile only */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--surface-2);
+    }
+
+    @media (min-width: 901px) {
+      .back-to-top { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h3 class="toc-title">Contents</h3>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#section-1" class="toc-link">1. Executive Summary</a></li>
+<li class="toc-item"><a href="#section-2" class="toc-link">2. Corroborated Findings (Both Sources Agree)</a></li>
+<li class="toc-item"><a href="#section-3" class="toc-link">3. Additional Findings from Grok Search</a></li>
+<li class="toc-item"><a href="#section-4" class="toc-link">4. Additional Findings from Perplexity</a></li>
+<li class="toc-item"><a href="#section-5" class="toc-link">5. Contradictions / Discrepancies</a></li>
+<li class="toc-item"><a href="#section-6" class="toc-link">6. Confidence Assessment</a></li>
+<li class="toc-item"><a href="#section-7" class="toc-link">7. Gaps Identified</a></li>
+<li class="toc-item"><a href="#section-8" class="toc-link">8. Sources Table</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="wrap">
+        <section class="hero">
+          <div class="eyebrow">Research Report</div>
+          <h1>Ironman Triathlon — Synthesized Research Guide</h1>
+          <p class="lede">Generated: 2026-05-25</p>
+          <div class="grid cols-3 section">
+            <div class="card stat">
+              <strong>8</strong>
+              <span>Topic Sections</span>
+            </div>
+            <div class="card stat">
+              <strong>0</strong>
+              <span>Sub-Sections</span>
+            </div>
+            <div class="card stat">
+              <strong>37</strong>
+              <span>Sources Cited</span>
+            </div>
+          </div>
+        </section>
+
+        <p><em>Generated: 2026-05-25</em></p>
+<section id="section-1" class="section">
+<h2>1. Executive Summary</h2>
+<p>The Ironman Triathlon is a single-day ultra-endurance event consisting of a 2.4-mile swim, 112-mile bike, and 26.2-mile run (140.6 miles total), organized by the World Triathlon Corporation (WTC). Originating in O'ahu in 1978, it has grown into a global brand with qualifying races feeding age-group athletes into World Championships at Kona (men) and Nice (women). Both research sources broadly agree on core format, distances, and history, and provide complementary detail on Southern California training clubs, world-best times, and notable participants.</p>
+</section>
+<section id="section-2" class="section">
+<h2>2. Corroborated Findings (Both Sources Agree)</h2>
+<ul>
+<li><strong>Event format</strong> — Swim → Bike → Run in sequence, with timed transitions T1 and T2. No outside assistance except at official aid stations. (Sources: grok + perplexity)</li>
+<li><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></li>
+<li>
+<p><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></p>
+</li>
+<li>
+<p><strong>Distances</strong> — 2.4 mi (3.8 km) swim, 112 mi (180 km) bike, 26.2 mi (42.2 km) run; 140.6 mi (226 km) total. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.ironman.com/proseries/about-ironman">https://www.ironman.com/proseries/about-ironman</a></li>
+<li>
+<p><a href="https://supertri.com/latest/triathlon-distances/">https://supertri.com/latest/triathlon-distances/</a></p>
+</li>
+<li>
+<p><strong>Cutoff times</strong> — Overall limit of 16–17 hours from swim start; swim cutoff ~2 hr 20 min; bike cutoff ~10–10.5 hr cumulative. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></li>
+<li>
+<p><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></p>
+</li>
+<li>
+<p><strong>IRONMAN 70.3 Oceanside</strong> — Major Southern California race, sheltered harbor swim, bike through Camp Pendleton, beach-strand run. Season opener for North American circuit; offers 70.3 World Championship slots. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.ironman.com/races/im703-oceanside">https://www.ironman.com/races/im703-oceanside</a></li>
+<li>
+<p><a href="https://visitoceanside.org/ironman-70-3/">https://visitoceanside.org/ironman-70-3/</a></p>
+</li>
+<li>
+<p><strong>LA Tri Club (LATC)</strong> — Based in Santa Monica, one of the largest regional networks. Offers structured group workouts, coaching, Masters swim, social events, and support for all levels. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.latriclub.com/">https://www.latriclub.com/</a></li>
+<li>
+<p><a href="https://www.triathlete.com/culture/la-tri-club-has-serious-numbers-and-serious-tech/">https://www.triathlete.com/culture/la-tri-club-has-serious-numbers-and-serious-tech/</a></p>
+</li>
+<li>
+<p><strong>Pasadena Triathlon Club</strong> — Volunteer-led club serving Pasadena/LA area with group workouts, track sessions, pool/ocean swims, and race-day support. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="http://pasadenatriclub.com">http://pasadenatriclub.com</a></li>
+<li>
+<p><a href="https://www.trifind.com/Clubs/FindAClub?state=ca">https://www.trifind.com/Clubs/FindAClub?state=ca</a></p>
+</li>
+<li>
+<p><strong>Age-group qualification system</strong> — Performance-based slot allocation with age-graded finish times, automatic slots for age-group winners, and roll-down ceremonies on-site the day after. Gender-specific pools were introduced to address imbalances (2025 revision). (Sources: grok + perplexity)</p>
+</li>
+<li>
+<p><a href="https://www.ironman.com/about/age-group-qualification">https://www.ironman.com/about/age-group-qualification</a></p>
+</li>
+<li>
+<p><strong>Men's Ironman-branded world best</strong> — Kristian Blummenfelt, 7:21:12 at Ironman Cozumel (Nov 21, 2021). Swim benefited from current assistance. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></li>
+<li>
+<p><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></p>
+</li>
+<li>
+<p><strong>Women's overall iron-distance world best</strong> — Anne Haug, 8:02:38 at Challenge Roth (Jul 7, 2024), a non-Ironman-branded course. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></li>
+<li>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+</li>
+<li>
+<p><strong>Mark Allen &amp; Dave Scott</strong> — Both 6-time Ironman World Champions; the 1989 "Iron War" between them is one of the sport's most legendary moments. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://rouvy.com/blog/triathlon-ironman-legends">https://rouvy.com/blog/triathlon-ironman-legends</a></li>
+<li>
+<p><a href="https://www.ironman.com/about/hall-of-fame">https://www.ironman.com/about/hall-of-fame</a></p>
+</li>
+<li>
+<p><strong>Jan Frodeno</strong> — Olympic gold medalist (2008) turned multi-time Ironman World Champion; bridged Olympic and long-course success. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://rouvy.com/blog/triathlon-ironman-legends">https://rouvy.com/blog/triathlon-ironman-legends</a></li>
+<li>
+<p><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></p>
+</li>
+<li>
+<p><strong>Chrissie Wellington</strong> — 4-time World Champion, undefeated in her professional Ironman career (13-for-13). (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://rouvy.com/blog/triathlon-ironman-legends">https://rouvy.com/blog/triathlon-ironman-legends</a></li>
+<li>
+<p><a href="https://www.ironman.com/about/hall-of-fame">https://www.ironman.com/about/hall-of-fame</a></p>
+</li>
+<li>
+<p><strong>Daniela Ryf</strong> — 5-time World Champion; 2018 Kona course record of 8:26:18. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://rouvy.com/blog/triathlon-ironman-legends">https://rouvy.com/blog/triathlon-ironman-legends</a></li>
+<li>
+<p><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></p>
+</li>
+<li>
+<p><strong>Lucy Charles-Barclay</strong> — Dominant swimmer ("Queen of the Swim"), 2023 Kona World Champion with course record ~8:24:31. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.redbull.com/us-en/athlete/lucy-charles-barclay">https://www.redbull.com/us-en/athlete/lucy-charles-barclay</a></li>
+<li>
+<p><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></p>
+</li>
+<li>
+<p><strong>Gordon Ramsay</strong> — Completed Kona 2013 in 14:04:48. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.ironman.com/news/gordon-ramsay-returns-ironman-racing-he-completes-ironman-703-luxembourg-remich-region-moselle">https://www.ironman.com/news/gordon-ramsay-returns-ironman-racing-he-completes-ironman-703-luxembourg-remich-region-moselle</a></li>
+<li>
+<p><a href="https://www.latimes.com/food/dailydish/la-dd-gordon-ramsey-hawaii-ironman-20131013-story.html">https://www.latimes.com/food/dailydish/la-dd-gordon-ramsey-hawaii-ironman-20131013-story.html</a></p>
+</li>
+<li>
+<p><strong>Sean Astin</strong> — Completed Kona 2015 under a celebrity slot. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://people.com/food/sean-astin-ironman-world-championship/">https://people.com/food/sean-astin-ironman-world-championship/</a></li>
+<li>
+<p><a href="https://www.triathlete.com/events/ironman/celebrity-sean-astin-to-compete-at-ironman-world-championship/">https://www.triathlete.com/events/ironman/celebrity-sean-astin-to-compete-at-ironman-world-championship/</a></p>
+</li>
+<li>
+<p><strong>Hines Ward</strong> — First NFL player to finish Kona (2013), ~13:08-13:58. (Sources: grok + perplexity)</p>
+</li>
+<li><a href="https://www.nfl.com/news/hines-ward-respects-triathletes-after-finishing-grueling-ironma-0ap2000000268469">https://www.nfl.com/news/hines-ward-respects-triathletes-after-finishing-grueling-ironma-0ap2000000268469</a></li>
+<li><a href="https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/">https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/</a></li>
+</ul>
+<p><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></p>
+<p><strong>Distances</strong> — 2.4 mi (3.8 km) swim, 112 mi (180 km) bike, 26.2 mi (42.2 km) run; 140.6 mi (226 km) total. (Sources: grok + perplexity)</p>
+<p><a href="https://supertri.com/latest/triathlon-distances/">https://supertri.com/latest/triathlon-distances/</a></p>
+<p><strong>Cutoff times</strong> — Overall limit of 16–17 hours from swim start; swim cutoff ~2 hr 20 min; bike cutoff ~10–10.5 hr cumulative. (Sources: grok + perplexity)</p>
+<p><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></p>
+<p><strong>IRONMAN 70.3 Oceanside</strong> — Major Southern California race, sheltered harbor swim, bike through Camp Pendleton, beach-strand run. Season opener for North American circuit; offers 70.3 World Championship slots. (Sources: grok + perplexity)</p>
+<p><a href="https://visitoceanside.org/ironman-70-3/">https://visitoceanside.org/ironman-70-3/</a></p>
+<p><strong>LA Tri Club (LATC)</strong> — Based in Santa Monica, one of the largest regional networks. Offers structured group workouts, coaching, Masters swim, social events, and support for all levels. (Sources: grok + perplexity)</p>
+<p><a href="https://www.triathlete.com/culture/la-tri-club-has-serious-numbers-and-serious-tech/">https://www.triathlete.com/culture/la-tri-club-has-serious-numbers-and-serious-tech/</a></p>
+<p><strong>Pasadena Triathlon Club</strong> — Volunteer-led club serving Pasadena/LA area with group workouts, track sessions, pool/ocean swims, and race-day support. (Sources: grok + perplexity)</p>
+<p><a href="https://www.trifind.com/Clubs/FindAClub?state=ca">https://www.trifind.com/Clubs/FindAClub?state=ca</a></p>
+<p><strong>Age-group qualification system</strong> — Performance-based slot allocation with age-graded finish times, automatic slots for age-group winners, and roll-down ceremonies on-site the day after. Gender-specific pools were introduced to address imbalances (2025 revision). (Sources: grok + perplexity)</p>
+<p><a href="https://www.ironman.com/about/age-group-qualification">https://www.ironman.com/about/age-group-qualification</a></p>
+<p><strong>Men's Ironman-branded world best</strong> — Kristian Blummenfelt, 7:21:12 at Ironman Cozumel (Nov 21, 2021). Swim benefited from current assistance. (Sources: grok + perplexity)</p>
+<p><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></p>
+<p><strong>Women's overall iron-distance world best</strong> — Anne Haug, 8:02:38 at Challenge Roth (Jul 7, 2024), a non-Ironman-branded course. (Sources: grok + perplexity)</p>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+<p><strong>Mark Allen &amp; Dave Scott</strong> — Both 6-time Ironman World Champions; the 1989 "Iron War" between them is one of the sport's most legendary moments. (Sources: grok + perplexity)</p>
+<p><a href="https://www.ironman.com/about/hall-of-fame">https://www.ironman.com/about/hall-of-fame</a></p>
+<p><strong>Jan Frodeno</strong> — Olympic gold medalist (2008) turned multi-time Ironman World Champion; bridged Olympic and long-course success. (Sources: grok + perplexity)</p>
+<p><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></p>
+<p><strong>Chrissie Wellington</strong> — 4-time World Champion, undefeated in her professional Ironman career (13-for-13). (Sources: grok + perplexity)</p>
+<p><a href="https://www.ironman.com/about/hall-of-fame">https://www.ironman.com/about/hall-of-fame</a></p>
+<p><strong>Daniela Ryf</strong> — 5-time World Champion; 2018 Kona course record of 8:26:18. (Sources: grok + perplexity)</p>
+<p><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></p>
+<p><strong>Lucy Charles-Barclay</strong> — Dominant swimmer ("Queen of the Swim"), 2023 Kona World Champion with course record ~8:24:31. (Sources: grok + perplexity)</p>
+<p><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></p>
+<p><strong>Gordon Ramsay</strong> — Completed Kona 2013 in 14:04:48. (Sources: grok + perplexity)</p>
+<p><a href="https://www.latimes.com/food/dailydish/la-dd-gordon-ramsey-hawaii-ironman-20131013-story.html">https://www.latimes.com/food/dailydish/la-dd-gordon-ramsey-hawaii-ironman-20131013-story.html</a></p>
+<p><strong>Sean Astin</strong> — Completed Kona 2015 under a celebrity slot. (Sources: grok + perplexity)</p>
+<p><a href="https://www.triathlete.com/events/ironman/celebrity-sean-astin-to-compete-at-ironman-world-championship/">https://www.triathlete.com/events/ironman/celebrity-sean-astin-to-compete-at-ironman-world-championship/</a></p>
+<p><strong>Hines Ward</strong> — First NFL player to finish Kona (2013), ~13:08-13:58. (Sources: grok + perplexity)</p>
+</section>
+<section id="section-3" class="section">
+<h2>3. Additional Findings from Grok Search</h2>
+<ul>
+<li><strong>Origin story detail</strong> — First Ironman held Feb 18, 1978 in O'ahu; 15 starters, 12 finishers; Gordon Haller won in 11:46:58. John Collins coined: "Swim 2.4 miles! Bike 112 miles! Run 26.2 miles! Brag for the rest of your life." (Source: grok)</li>
+<li><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></li>
+<li>
+<p><a href="https://www.ironman.com/proseries/about-ironman">https://www.ironman.com/proseries/about-ironman</a></p>
+</li>
+<li>
+<p><strong>Drafting rules (bike leg)</strong> — Minimum 12-meter gap; time penalties via blue card / stop-and-go system. (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></p>
+</li>
+<li>
+<p><strong>Transition rules</strong> — Helmets must be buckled before leaving T1, unbuckled only after racking in T2; no riding in transition. (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></p>
+</li>
+<li>
+<p><strong>IRONMAN 70.3 La Quinta</strong> — Southern California race in Coachella Valley; lake swim, flat bike on Thermal Raceway, golf-course run; December event. (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.ironman.com/races/im703-la-quinta">https://www.ironman.com/races/im703-la-quinta</a></p>
+</li>
+<li>
+<p><strong>Cal Tri LA</strong> — Playa del Rey sprint/Olympic options for beginners and age-groupers. (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://losangeles.californiatriathlon.org/">https://losangeles.californiatriathlon.org/</a></p>
+</li>
+<li>
+<p><strong>Additional SoCal clubs</strong> — Ballona Tri Club, South Bay Squad, Broad Shoulders Racing Club, 3P TRI TEAM, Fearless Endurance Club (Irvine/OC), TriLaVie (women-focused, Ladera Ranch), Coeur Sports (Santa Monica), TRILAX Pacific Tri League (Beverly Hills), UCLA Triathlon, USC Triathlon, Caltech Triathlon Club, VAVi Triathlon Club (San Diego). (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.trifind.com/Clubs/FindAClub?state=ca">https://www.trifind.com/Clubs/FindAClub?state=ca</a></p>
+</li>
+<li>
+<p><strong>Latest Ironman-branded men's best</strong> — Kristian Blummenfelt also posted 7:21:24 at Ironman Texas (Apr 18, 2026), a top-ranked recent time. (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+</li>
+<li>
+<p><strong>Women's Ironman-branded best</strong> — Laura Philipp, 8:03:13 at Ironman Hamburg (Jun 1, 2025). (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+</li>
+<li>
+<p><strong>Additional notable pros</strong> — Paula Newby-Fraser (8 Kona titles), Natascha Badmann (6 Kona wins), Mirinda Carfrae (3 Kona titles, standout runner). (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.220triathlon.com/training/long-distance/the-top-kona-greats-of-all-time">https://www.220triathlon.com/training/long-distance/the-top-kona-greats-of-all-time</a></p>
+</li>
+<li>
+<p><strong>Dick &amp; Rick Hoyt (Team Hoyt)</strong> — Father-son duo; Dick pushed/pulled/carried Rick (who had cerebral palsy) through multiple Ironmans and Boston Marathons. (Source: grok)</p>
+</li>
+<li>
+<p><a href="https://www.ironman.com/history">https://www.ironman.com/history</a></p>
+</li>
+<li>
+<p><strong>Chris Nikic</strong> — First person with Down syndrome to complete an Ironman (Ironman Florida 2020, 16:46:09). Received 2021 ESPY Jimmy V Award for Perseverance. (Source: grok)</p>
+</li>
+<li><a href="https://www.espn.com/espn/story/_/id/31700354/chris-nikic-first-person-syndrome-complete-ironman-triathlon-receive-jimmy-v-award-perseverance-espys">https://www.espn.com/espn/story/_/id/31700354/chris-nikic-first-person-syndrome-complete-ironman-triathlon-receive-jimmy-v-award-perseverance-espys</a></li>
+</ul>
+<p><a href="https://www.ironman.com/proseries/about-ironman">https://www.ironman.com/proseries/about-ironman</a></p>
+<p><strong>Drafting rules (bike leg)</strong> — Minimum 12-meter gap; time penalties via blue card / stop-and-go system. (Source: grok)</p>
+<p><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></p>
+<p><strong>Transition rules</strong> — Helmets must be buckled before leaving T1, unbuckled only after racking in T2; no riding in transition. (Source: grok)</p>
+<p><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></p>
+<p><strong>IRONMAN 70.3 La Quinta</strong> — Southern California race in Coachella Valley; lake swim, flat bike on Thermal Raceway, golf-course run; December event. (Source: grok)</p>
+<p><a href="https://www.ironman.com/races/im703-la-quinta">https://www.ironman.com/races/im703-la-quinta</a></p>
+<p><strong>Cal Tri LA</strong> — Playa del Rey sprint/Olympic options for beginners and age-groupers. (Source: grok)</p>
+<p><a href="https://losangeles.californiatriathlon.org/">https://losangeles.californiatriathlon.org/</a></p>
+<p><strong>Additional SoCal clubs</strong> — Ballona Tri Club, South Bay Squad, Broad Shoulders Racing Club, 3P TRI TEAM, Fearless Endurance Club (Irvine/OC), TriLaVie (women-focused, Ladera Ranch), Coeur Sports (Santa Monica), TRILAX Pacific Tri League (Beverly Hills), UCLA Triathlon, USC Triathlon, Caltech Triathlon Club, VAVi Triathlon Club (San Diego). (Source: grok)</p>
+<p><a href="https://www.trifind.com/Clubs/FindAClub?state=ca">https://www.trifind.com/Clubs/FindAClub?state=ca</a></p>
+<p><strong>Latest Ironman-branded men's best</strong> — Kristian Blummenfelt also posted 7:21:24 at Ironman Texas (Apr 18, 2026), a top-ranked recent time. (Source: grok)</p>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+<p><strong>Women's Ironman-branded best</strong> — Laura Philipp, 8:03:13 at Ironman Hamburg (Jun 1, 2025). (Source: grok)</p>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+<p><strong>Additional notable pros</strong> — Paula Newby-Fraser (8 Kona titles), Natascha Badmann (6 Kona wins), Mirinda Carfrae (3 Kona titles, standout runner). (Source: grok)</p>
+<p><a href="https://www.220triathlon.com/training/long-distance/the-top-kona-greats-of-all-time">https://www.220triathlon.com/training/long-distance/the-top-kona-greats-of-all-time</a></p>
+<p><strong>Dick &amp; Rick Hoyt (Team Hoyt)</strong> — Father-son duo; Dick pushed/pulled/carried Rick (who had cerebral palsy) through multiple Ironmans and Boston Marathons. (Source: grok)</p>
+<p><a href="https://www.ironman.com/history">https://www.ironman.com/history</a></p>
+<p><strong>Chris Nikic</strong> — First person with Down syndrome to complete an Ironman (Ironman Florida 2020, 16:46:09). Received 2021 ESPY Jimmy V Award for Perseverance. (Source: grok)</p>
+</section>
+<section id="section-4" class="section">
+<h2>4. Additional Findings from Perplexity</h2>
+<ul>
+<li><strong>Tower 26</strong> — LA- and Santa Barbara-based triathlon coaching group founded by world-class coaches. Offers structured pool swim sessions, ocean clinics, beach workouts, and online coaching. (Source: perplexity)</li>
+<li><a href="https://www.tower26.com/triathlon/">https://www.tower26.com/triathlon/</a></li>
+<li>
+<p><a href="https://training.tower26.com/services">https://training.tower26.com/services</a></p>
+</li>
+<li>
+<p><strong>Pasadena Tri Club swim venue</strong> — Pool swimming often at AAF Rose Bowl Aquatics Center. (Source: perplexity)</p>
+</li>
+<li>
+<p><a href="https://pasadenatriathlon.com/pasadena-triathlon/race-day">https://pasadenatriathlon.com/pasadena-triathlon/race-day</a></p>
+</li>
+<li>
+<p><strong>Kona course records (standalone)</strong> — Patrick Lange, men's Kona record 7:35:53 (Oct 26, 2024); Lucy Charles-Barclay, women's Kona record 8:24:31 (Oct 14, 2023). (Source: perplexity)</p>
+</li>
+<li><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></li>
+<li>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+</li>
+<li>
+<p><strong>Magnus Ditlev non-branded best</strong> — Men's non-Ironman-branded iron-distance best: 7:23:24 at Challenge Roth (Jul 7, 2024). (Source: perplexity)</p>
+</li>
+<li>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+</li>
+<li>
+<p><strong>Jimmie Johnson</strong> — 7-time NASCAR Cup Series champion completed Kona 2018 in 10:44:31. (Source: perplexity)</p>
+</li>
+<li>
+<p><a href="https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/">https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/</a></p>
+</li>
+<li>
+<p><strong>Age-group qualification detail</strong> — Proportional slot allocation: more slots go to larger age divisions. Must accept in person at the roll-down ceremony day after the race. (Source: perplexity)</p>
+</li>
+<li><a href="https://www.ironman.com/races/im-world-championship-kona/race-week-info">https://www.ironman.com/races/im-world-championship-kona/race-week-info</a></li>
+</ul>
+<p><a href="https://training.tower26.com/services">https://training.tower26.com/services</a></p>
+<p><strong>Pasadena Tri Club swim venue</strong> — Pool swimming often at AAF Rose Bowl Aquatics Center. (Source: perplexity)</p>
+<p><a href="https://pasadenatriathlon.com/pasadena-triathlon/race-day">https://pasadenatriathlon.com/pasadena-triathlon/race-day</a></p>
+<p><strong>Kona course records (standalone)</strong> — Patrick Lange, men's Kona record 7:35:53 (Oct 26, 2024); Lucy Charles-Barclay, women's Kona record 8:24:31 (Oct 14, 2023). (Source: perplexity)</p>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+<p><strong>Magnus Ditlev non-branded best</strong> — Men's non-Ironman-branded iron-distance best: 7:23:24 at Challenge Roth (Jul 7, 2024). (Source: perplexity)</p>
+<p><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></p>
+<p><strong>Jimmie Johnson</strong> — 7-time NASCAR Cup Series champion completed Kona 2018 in 10:44:31. (Source: perplexity)</p>
+<p><a href="https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/">https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/</a></p>
+<p><strong>Age-group qualification detail</strong> — Proportional slot allocation: more slots go to larger age divisions. Must accept in person at the roll-down ceremony day after the race. (Source: perplexity)</p>
+</section>
+<section id="section-5" class="section">
+<h2>5. Contradictions / Discrepancies</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Grok Says</th>
+<th>Perplexity Says</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Women's Ironman-branded world best</td>
+<td>Laura Philipp: <strong>8:03:13</strong> at Hamburg (Jun 1, 2025)</td>
+<td>Laura Philipp: <strong>8:03:27</strong> or <strong>8:18:20</strong> at Hamburg (Jun 5, 2022)</td>
+<td><strong>Grok's data is newer.</strong> The 8:03:13 from June 2025 supersedes the 2022 times. Perplexity's date (Jun 5, 2022) appears to be a different race edition than Grok's Jun 1, 2025. Prefer Grok's 2025 figure.</td>
+</tr>
+<tr>
+<td>Sean Astin's Kona finish time</td>
+<td><strong>15:30:31</strong></td>
+<td><strong>14:30:55</strong></td>
+<td><strong>One-hour discrepancy.</strong> Grok cites People.com; Perplexity cites Triathlete. Both agree on Kona 2015. Without a primary timing source, flag both but note Grok gives a more detailed split breakdown (swim 1:45, bike 7:12, run 6:06), which sums closer to ~14:51 before transitions. The 15:30 figure may include transitions or be less precise.</td>
+</tr>
+<tr>
+<td>Hines Ward's Kona finish time</td>
+<td><strong>13:08:15</strong></td>
+<td><strong>13:58:44</strong></td>
+<td><strong>~50-minute discrepancy.</strong> Grok cites NFL.com; Perplexity cites Triathlete. Both agree on Kona 2013. Flag both pending authoritative timing data.</td>
+</tr>
+<tr>
+<td>Gordon Ramsay swim split</td>
+<td><strong>Not provided</strong></td>
+<td><strong>1:20:21</strong></td>
+<td>No conflict — Perplexity adds detail Grok omitted. Accept Perplexity's split.</td>
+</tr>
+<tr>
+<td>Jan Frodeno Kona record</td>
+<td><strong>Course record in 2019</strong> (time not specified)</td>
+<td><strong>7:51:13 in 2019</strong></td>
+<td>Perplexity provides the time. No conflict — accept 7:51:13.</td>
+</tr>
+<tr>
+<td>Pasadena Tri Club URL</td>
+<td>Listed via trifind.com directory</td>
+<td>Specific club site: pasadenatriclub.com</td>
+<td>Both valid; Perplexity provides a more direct source.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-6" class="section">
+<h2>6. Confidence Assessment</h2>
+<p><strong>Confidence: HIGH</strong></p>
+<ul>
+<li>Both sources draw from authoritative and overlapping primary references (Ironman.com official rules, Wikipedia, Triathlete.com, TriRating.com).</li>
+<li>Core facts — distances, format, cutoffs, major world-best times, and key athlete profiles — are corroborated across both researchers.</li>
+<li>The few discrepancies (finish times for celebrity participants) are likely due to different reporting sources or inclusion/exclusion of transition times, and are noted above.</li>
+<li>SoCal club listings are complementary rather than contradictory; grok found more clubs, perplexity provided deeper detail on a few.</li>
+</ul>
+</section>
+<section id="section-7" class="section">
+<h2>7. Gaps Identified</h2>
+<ul>
+<li><strong>No full-Ironman-distance races in Southern California</strong> — Neither source identified a full 140.6-mile Ironman in the immediate LA/SoCal area. Nearest full Ironman events (e.g., Ironman California in Sacramento, Ironman Arizona) were not covered.</li>
+<li><strong>Training plans / periodization</strong> — Neither source provided concrete beginner or intermediate training-plans for the full Ironman distance.</li>
+<li><strong>Age-group typical finish times</strong> — No breakdown of median/typical finish times by age group was included.</li>
+<li><strong>Equipment requirements and costs</strong> — Neither source covered gear, bike requirements, wetsuit rules, or typical cost of entry.</li>
+<li><strong>Nutrition and race-day strategy</strong> — Not addressed by either researcher.</li>
+<li><strong>Women's World Championship Nice (separate from Kona)</strong> — Only briefly alluded to in qualification context; no details on the Nice course or how men's/women's championships split works.</li>
+<li><strong>Para-triathlon / adaptive categories</strong> — Mentioned only via Chris Nikic and Team Hoyt; no systematic coverage of adaptive divisions.</li>
+<li><strong>Sub-7/Sub-8 Project</strong> — Grok mentioned Blummenfelt's assisted 6:44 in passing; neither source detailed the Phynux Sub-7/Sub-8 project or its significance.</li>
+</ul>
+</section>
+<section id="section-8" class="section">
+<h2>8. Sources Table</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>URL</th>
+<th>Used By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://www.ironman.com/resources/rules-and-policies/competition-rules">https://www.ironman.com/resources/rules-and-policies/competition-rules</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://en.wikipedia.org/wiki/Ironman_Triathlon">https://en.wikipedia.org/wiki/Ironman_Triathlon</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://www.ironman.com/proseries/about-ironman">https://www.ironman.com/proseries/about-ironman</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://www.ironman.com/races/im703-oceanside">https://www.ironman.com/races/im703-oceanside</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://www.ironman.com/races/im703-la-quinta">https://www.ironman.com/races/im703-la-quinta</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://losangeles.californiatriathlon.org/">https://losangeles.californiatriathlon.org/</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://findarace.com/us/triathlons/70-3-half-ironman-triathlons/california">https://findarace.com/us/triathlons/70-3-half-ironman-triathlons/california</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://www.latriclub.com/">https://www.latriclub.com/</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://www.trifind.com/Clubs/FindAClub?state=ca">https://www.trifind.com/Clubs/FindAClub?state=ca</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://www.ironman.com/about/age-group-qualification">https://www.ironman.com/about/age-group-qualification</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://www.ironman.com/races/im-world-championship-kona/age-group-slot-allocation-how-it-works">https://www.ironman.com/races/im-world-championship-kona/age-group-slot-allocation-how-it-works</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/">https://www.triathlete.com/culture/news/what-is-the-ironman-world-record-its-complicated/</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://www.trirating.com/ironman-distance-records/">https://www.trirating.com/ironman-distance-records/</a></td>
+<td>Grok, Perplexity</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://rouvy.com/blog/triathlon-ironman-legends">https://rouvy.com/blog/triathlon-ironman-legends</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://www.220triathlon.com/training/long-distance/the-top-kona-greats-of-all-time">https://www.220triathlon.com/training/long-distance/the-top-kona-greats-of-all-time</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://en.wikipedia.org/wiki/Ironman_World_Championship">https://en.wikipedia.org/wiki/Ironman_World_Championship</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://www.redbull.com/us-en/athlete/lucy-charles-barclay">https://www.redbull.com/us-en/athlete/lucy-charles-barclay</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://www.tri247.com/triathletes/lucy-charles-barclay">https://www.tri247.com/triathletes/lucy-charles-barclay</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://www.ironman.com/news/gordon-ramsay-returns-ironman-racing-he-completes-ironman-703-luxembourg-remich-region-moselle">https://www.ironman.com/news/gordon-ramsay-returns-ironman-racing-he-completes-ironman-703-luxembourg-remich-region-moselle</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://impactmagazine.ca/features/cover-stories/gordon-ramsay-ironman-chef/">https://impactmagazine.ca/features/cover-stories/gordon-ramsay-ironman-chef/</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://people.com/food/sean-astin-ironman-world-championship/">https://people.com/food/sean-astin-ironman-world-championship/</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://www.nfl.com/news/hines-ward-respects-triathletes-after-finishing-grueling-ironma-0ap2000000268469">https://www.nfl.com/news/hines-ward-respects-triathletes-after-finishing-grueling-ironma-0ap2000000268469</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://www.ironman.com/history">https://www.ironman.com/history</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://www.espn.com/espn/story/_/id/31700354/chris-nikic-first-person-syndrome-complete-ironman-triathlon-receive-jimmy-v-award-perseverance-espys">https://www.espn.com/espn/story/_/id/31700354/chris-nikic-first-person-syndrome-complete-ironman-triathlon-receive-jimmy-v-award-perseverance-espys</a></td>
+<td>Grok</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://supertri.com/latest/triathlon-distances/">https://supertri.com/latest/triathlon-distances/</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://visitoceanside.org/ironman-70-3/">https://visitoceanside.org/ironman-70-3/</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://www.triathlete.com/culture/la-tri-club-has-serious-numbers-and-serious-tech/">https://www.triathlete.com/culture/la-tri-club-has-serious-numbers-and-serious-tech/</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://www.tower26.com/triathlon/">https://www.tower26.com/triathlon/</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://training.tower26.com/services">https://training.tower26.com/services</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="http://pasadenatriclub.com">http://pasadenatriclub.com</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://pasadenatriathlon.com/pasadena-triathlon/race-day">https://pasadenatriathlon.com/pasadena-triathlon/race-day</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://www.ironman.com/races/im-world-championship-kona/race-week-info">https://www.ironman.com/races/im-world-championship-kona/race-week-info</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://marathonhandbook.com/fastest-ironman-times/">https://marathonhandbook.com/fastest-ironman-times/</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://www.ironman.com/about/hall-of-fame">https://www.ironman.com/about/hall-of-fame</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://www.latimes.com/food/dailydish/la-dd-gordon-ramsey-hawaii-ironman-20131013-story.html">https://www.latimes.com/food/dailydish/la-dd-gordon-ramsey-hawaii-ironman-20131013-story.html</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://www.triathlete.com/events/ironman/celebrity-sean-astin-to-compete-at-ironman-world-championship/">https://www.triathlete.com/events/ironman/celebrity-sean-astin-to-compete-at-ironman-world-championship/</a></td>
+<td>Perplexity</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/">https://www.triathlete.com/culture/news/how-do-you-stack-up-against-these-celebrity-triathletes/</a></td>
+<td>Perplexity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total unique sources: 37</strong></p>
+</section>
+
+        <footer class="footer">
+          <p>Oracle Research — Ironman Triathlon — Synthesized Research Guide</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&#9650;</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.section[id]');
+      const tocLinks = document.querySelectorAll('.toc-link, .toc-sublink');
+      function updateActiveLink() {
+        let current = '';
+        sections.forEach(function(s) {
+          if (pageYOffset >= s.offsetTop - 100) current = s.getAttribute('id');
+        });
+        tocLinks.forEach(function(link) {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+      }
+      window.addEventListener('scroll', updateActiveLink);
+      updateActiveLink();
+
+      // Back-to-top button — visible after 300px scroll
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function() {
+        btn.classList.toggle('visible', pageYOffset > 300);
+      });
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Collapsible TOC - click section to toggle sub-items
+      const isMobile = window.innerWidth <= 900;
+      document.querySelectorAll('.toc-item').forEach(function(item) {
+        const sublist = item.querySelector('.toc-sublist');
+        if (!sublist) return;
+        const link = item.querySelector('.toc-link');
+        if (link) link.style.cursor = 'pointer';
+        if (isMobile) sublist.classList.add('collapsed');
+        if (link) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            sublist.classList.toggle('collapsed');
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
